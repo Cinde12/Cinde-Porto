@@ -1,0 +1,12 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+ <g fill="none" stroke="#c5a46d" stroke-width="1.8">
+  <ellipse cx="90" cy="44" rx="17" ry="30"/>
+  <ellipse cx="90" cy="136" rx="17" ry="30"/>
+  <ellipse cx="44" cy="90" rx="30" ry="17"/>
+  <ellipse cx="136" cy="90" rx="30" ry="17"/>
+  <circle cx="90" cy="90" r="9"/>
+  <path d="M90 0 V180 M0 90 H180 M27 27 L153 153 M153 27 L27 153" opacity=".4"/>
+  <circle cx="0" cy="0" r="18"/><circle cx="180" cy="0" r="18"/>
+  <circle cx="0" cy="180" r="18"/><circle cx="180" cy="180" r="18"/>
+ </g>
+</svg>

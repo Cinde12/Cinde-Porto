@@ -1,0 +1,688 @@
+﻿@import "tailwindcss";
+
+:root { --bg: #f0efec; --ink: #171717; --red: #e50920; --muted: #77716e; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
+::selection { background: #e50920; color: white; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; }
+.container-wide { width: min(1320px, calc(100% - 64px)); margin-inline: auto; }
+.eyebrow { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; font-weight: 800; }
+.section-pad { padding-block: 112px; }
+.hero-stage { isolation: isolate; }
+.hero-grain { opacity: .16; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E"); mix-blend-mode: soft-light; }
+.hero-orbit { position:absolute; border:1px solid rgba(255,255,255,.14); border-radius:50%; pointer-events:none; }
+.hero-orbit-one { width: min(75vw,900px); height:min(75vw,900px); top: -35%; left: 22%; }
+.hero-orbit-two { width: min(58vw,700px); height:min(58vw,700px); top: -22%; left: 31%; }
+.profile-halo { background: linear-gradient(180deg,rgba(255,255,255,.13),rgba(50,0,0,.2)); box-shadow: inset 0 0 60px rgba(255,255,255,.08), 0 25px 80px rgba(80,0,0,.2); }
+.profile-disc { background: repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 1px,transparent 1px 5px); }
+.profile-monogram { clip-path: polygon(12% 0,88% 0,100% 100%,0 100%); }
+.hero-backword { -webkit-text-stroke: 1px rgba(255,255,255,.12); }
+.featured-mini { min-height: 116px; backdrop-filter: blur(8px); }
+.project-lines { background-image: linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px); background-size: 38px 38px; }
+.input { width:100%; border:1px solid #e5e5e5; border-radius:12px; padding:12px 14px; outline:none; background:white; }
+.input:focus { border-color:#e50920; }
+@media (max-width: 1023px) {
+  .hero-name { bottom: 12px; }
+  .hero-name h1 { font-size: clamp(52px, 12vw, 120px); }
+}
+@media (max-width: 640px) {
+  .container-wide { width: min(100% - 32px, 1320px); }
+  .section-pad { padding-block: 76px; }
+  .hero-stage { min-height: 780px; }
+  .hero-stage .container-wide { min-height: 690px; }
+  .hero-name { bottom: 15px; }
+  .hero-name h1 { font-size: clamp(46px, 12vw, 76px); line-height: .82; }
+  .profile-art { height: 390px; }
+  .profile-monogram { height: 250px; width: 250px; }
+  .profile-monogram span:first-child { font-size: 88px; }
+}
+
+
+/* CINDE JAVANESE LUXURY THEME */
+
+:root {
+  --bg: #090909;
+  --ink: #eee5d5;
+  --red: #b99a68;
+  --gold: #c5a46d;
+  --wood: #49301f;
+  --muted: #a69a87;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #090909;
+}
+
+body {
+  background: #090909 !important;
+  color: #eee5d5 !important;
+}
+
+/* HERO */
+
+.hero-stage {
+  background: #090909 !important;
+  color: #f3eadb !important;
+  border: 1px solid rgba(197,164,109,.35);
+}
+
+.hero-grain {
+  opacity: .2 !important;
+}
+
+.hero-orbit {
+  border-color: rgba(197,164,109,.2) !important;
+}
+
+.hero-backword {
+  color: rgba(197,164,109,.08) !important;
+  -webkit-text-stroke: 1px rgba(197,164,109,.18);
+}
+
+.profile-halo {
+  border-color: rgba(197,164,109,.55) !important;
+  background: linear-gradient(
+    180deg,
+    rgba(197,164,109,.15),
+    rgba(0,0,0,.7)
+  ) !important;
+  box-shadow: 0 0 70px rgba(197,164,109,.12);
+}
+
+.profile-disc {
+  border-color: rgba(197,164,109,.4) !important;
+}
+
+.featured-mini {
+  background: #19150f !important;
+  color: #eee5d5 !important;
+  border: 1px solid rgba(197,164,109,.35);
+}
+
+/* ALL SECTIONS */
+
+#about,
+#education,
+#projects,
+#certificates,
+#contact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #eee5d5 !important;
+}
+
+/* BATIK-INSPIRED BACKGROUND */
+
+#about::before,
+#education::before,
+#projects::before,
+#certificates::before,
+#contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .075;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 15px,
+      rgba(197,164,109,.5) 16px,
+      transparent 17px 32px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 15px,
+      rgba(197,164,109,.35) 16px,
+      transparent 17px 32px
+    );
+  background-size: 64px 64px;
+}
+
+/* ABOUT */
+
+#about {
+  background: #100f0d !important;
+  border-top: 1px solid rgba(197,164,109,.3);
+}
+
+#about h2,
+#about h3 {
+  color: #eee5d5 !important;
+}
+
+#about p {
+  color: #bdb09b;
+}
+
+#about [class*="border-black"] {
+  border-color: rgba(197,164,109,.35) !important;
+}
+
+/* EDUCATION */
+
+#education {
+  background: #19140f !important;
+  border-block: 1px solid rgba(197,164,109,.3);
+}
+
+#education [class*="border-white"] {
+  border-color: rgba(197,164,109,.3) !important;
+}
+
+/* PROJECTS */
+
+#projects {
+  background: #0b0b0a !important;
+}
+
+#projects .project-visual {
+  background-color: #302216 !important;
+  border: 1px solid rgba(197,164,109,.4);
+}
+
+#projects .project-visual > div {
+  border-color: rgba(197,164,109,.3);
+}
+
+#projects .project-card {
+  border-color: rgba(197,164,109,.25);
+}
+
+/* CERTIFICATES */
+
+#certificates {
+  background: #17130f !important;
+}
+
+#certificates .certificate-card > div:first-child {
+  background: #211b13 !important;
+  border: 1px solid rgba(197,164,109,.4);
+  color: #eee5d5;
+}
+
+#certificates h3 {
+  color: #eee5d5 !important;
+}
+
+/* CONTACT */
+
+#contact {
+  background: #090909 !important;
+  border-top: 1px solid rgba(197,164,109,.4);
+}
+
+#contact .footer-type {
+  color: rgba(197,164,109,.08) !important;
+}
+
+/* GOLD ACCENTS */
+
+[class*="text-[#e50920]"],
+[class*="text-[#ff5363]"] {
+  color: #c5a46d !important;
+}
+
+[class*="bg-[#e50920]"] {
+  background-color: #c5a46d !important;
+  color: #100d08 !important;
+}
+
+[class*="border-[#e50920]"] {
+  border-color: #c5a46d !important;
+}
+
+/* NAVIGATION */
+
+header {
+  border-color: rgba(197,164,109,.25) !important;
+}
+
+header a,
+header button {
+  transition: color .3s ease, background .3s ease;
+}
+
+header a:hover {
+  color: #d4b783;
+}
+
+/* BUTTONS AND INTERACTIONS */
+
+button {
+  transition: all .3s ease;
+}
+
+button:hover {
+  border-color: #c5a46d;
+}
+
+a {
+  transition: all .3s ease;
+}
+
+/* TYPOGRAPHY */
+
+.eyebrow {
+  letter-spacing: .22em;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .hero-stage {
+    min-height: 760px;
+  }
+
+  .section-pad {
+    padding-block: 76px;
+  }
+
+  .hero-orbit-one {
+    width: 100vw;
+    height: 100vw;
+  }
+
+  .hero-orbit-two {
+    width: 80vw;
+    height: 80vw;
+  }
+}
+
+@media (max-width: 480px) {
+  .container-wide {
+    width: calc(100% - 32px);
+  }
+
+  .hero-stage {
+    min-height: 730px;
+  }
+
+  .section-pad {
+    padding-block: 64px;
+  }
+}
+
+/* SUBTLE GOLD SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090909;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #725a37;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a46d;
+}
+
+::selection {
+  background: #c5a46d;
+  color: #090909;
+}
+
+/* END JAVANESE LUXURY THEME */
+
+
+/* CINDE JAVANESE VISUAL SYSTEM V2 */
+
+:root {
+  --bg: #090909;
+  --ink: #eee5d5;
+  --gold: #c5a46d;
+  --wood: #49301f;
+  --muted: #a69a87;
+}
+
+html, body {
+  background: #090909 !important;
+  color: #eee5d5;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: #c5a46d;
+  color: #090909;
+}
+
+/* HERO - BLACK AND ANTIQUE GOLD */
+
+.hero-stage {
+  background:
+    radial-gradient(ellipse at 50% 40%, #292016 0%, #100e0b 48%, #050505 100%) !important;
+  color: #f1e7d5 !important;
+  border: 1px solid rgba(197,164,109,.45);
+}
+
+.hero-stage::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  right: 2%;
+  bottom: 5%;
+  width: clamp(140px, 25vw, 350px);
+  height: 76%;
+  background: url("/wayang-shadow.svg") center / contain no-repeat;
+  opacity: .16;
+  filter: drop-shadow(0 0 20px rgba(197,164,109,.15));
+}
+
+.hero-grain {
+  opacity: .12 !important;
+}
+
+.hero-orbit {
+  border-color: rgba(197,164,109,.2) !important;
+}
+
+.hero-backword {
+  color: rgba(197,164,109,.08) !important;
+  -webkit-text-stroke: 1px rgba(197,164,109,.22);
+}
+
+.profile-halo {
+  background: radial-gradient(ellipse, rgba(197,164,109,.13), transparent 70%) !important;
+  border-color: rgba(197,164,109,.4) !important;
+  box-shadow: 0 0 65px rgba(197,164,109,.12);
+}
+
+/* TRANSPARENT PROFILE PHOTO */
+
+.profile-art {
+  overflow: visible !important;
+  isolation: isolate;
+}
+
+.profile-photo-frame {
+  overflow: visible !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  z-index: 2;
+}
+
+.profile-photo-frame img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  background: transparent !important;
+  filter: drop-shadow(0 15px 22px rgba(0,0,0,.65));
+}
+
+/* ORNAMENTAL WOOD FRAME */
+
+.profile-photo-frame::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  inset: -13px;
+  background: url("/ukiran-frame.svg") center / 100% 100% no-repeat;
+  opacity: .9;
+  filter: drop-shadow(0 0 5px rgba(197,164,109,.22));
+}
+
+/* BATIK TEXTURE ON ALL SECTIONS */
+
+#about,
+#education,
+#projects,
+#certificates,
+#contact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #eee5d5 !important;
+}
+
+#about::before,
+#education::before,
+#projects::before,
+#certificates::before,
+#contact::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background: url("/batik-kawung.svg") repeat;
+  background-size: 150px 150px;
+  opacity: .075;
+}
+
+/* WAYANG WATERMARK THROUGHOUT THE WEBSITE */
+
+#about::after,
+#education::after,
+#projects::after,
+#certificates::after,
+#contact::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  right: 0;
+  top: 5%;
+  width: clamp(140px, 24vw, 330px);
+  height: 90%;
+  background: url("/wayang-shadow.svg") center / contain no-repeat;
+  opacity: .105;
+  filter: drop-shadow(0 0 12px rgba(197,164,109,.12));
+}
+
+#education::after,
+#certificates::after {
+  left: 0;
+  right: auto;
+  transform: scaleX(-1);
+}
+
+#about > .container-wide,
+#education > .container-wide,
+#projects > .container-wide,
+#certificates > .container-wide,
+#contact > .container-wide {
+  position: relative;
+  z-index: 2;
+}
+
+/* SECTION BACKGROUNDS */
+
+#about {
+  background: #100f0d !important;
+  border-top: 1px solid rgba(197,164,109,.3);
+}
+
+#education {
+  background: #17120d !important;
+  border-block: 1px solid rgba(197,164,109,.3);
+}
+
+#projects {
+  background: #0a0a09 !important;
+}
+
+#certificates {
+  background: #17130f !important;
+}
+
+#contact {
+  background: #080807 !important;
+  border-top: 1px solid rgba(197,164,109,.4);
+}
+
+/* GOLD TYPOGRAPHY */
+
+#about h2,
+#about h3,
+#education h2,
+#education h3,
+#projects h2,
+#projects h3,
+#certificates h2,
+#certificates h3,
+#contact h2 {
+  color: #eee5d5 !important;
+}
+
+.eyebrow {
+  color: #c5a46d !important;
+  letter-spacing: .22em;
+}
+
+#about p,
+#education p,
+#projects p,
+#certificates p,
+#contact p {
+  color: #b9ac98;
+}
+
+/* PROJECT CARDS */
+
+#projects .project-visual {
+  background: linear-gradient(135deg, #49301f, #17120e) !important;
+  border: 1px solid rgba(197,164,109,.4);
+}
+
+#projects .project-visual > div {
+  border-color: rgba(197,164,109,.35);
+}
+
+#projects .project-card {
+  border-color: rgba(197,164,109,.25);
+}
+
+#projects button {
+  color: #eee5d5;
+}
+
+/* CERTIFICATE CARDS */
+
+#certificates .certificate-card > div:first-child {
+  background: #211b13 !important;
+  border: 1px solid rgba(197,164,109,.45);
+  color: #eee5d5;
+}
+
+#certificates .certificate-card > div:first-child img {
+  background: transparent;
+}
+
+/* NAVIGATION AND FEATURED PROJECTS */
+
+header {
+  border-color: rgba(197,164,109,.3) !important;
+}
+
+header a,
+header button {
+  color: #eee5d5;
+}
+
+.featured-mini {
+  background: rgba(35,27,18,.88) !important;
+  border: 1px solid rgba(197,164,109,.4);
+  color: #eee5d5 !important;
+  backdrop-filter: blur(12px);
+}
+
+/* GOLD BUTTONS */
+
+button:hover,
+a:hover {
+  transition: all .3s ease;
+}
+
+#contact a[href^="mailto:"] {
+  background: #c5a46d !important;
+  color: #100d08 !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .hero-stage::after {
+    right: -5%;
+    width: 36%;
+    opacity: .11;
+  }
+
+  .profile-photo-frame {
+    inset-inline: 0;
+  }
+
+  .profile-photo-frame::after {
+    inset: -8px;
+  }
+
+  #about::after,
+  #education::after,
+  #projects::after,
+  #certificates::after,
+  #contact::after {
+    width: 150px;
+    opacity: .07;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-art {
+    width: min(88vw, 390px);
+  }
+
+  .profile-photo-frame {
+    top: 0;
+  }
+
+  .profile-photo-frame::after {
+    inset: -5px;
+  }
+
+  .hero-stage::after {
+    opacity: .07;
+  }
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090909;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #725a37;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a46d;
+}
+
+/* END JAVANESE VISUAL SYSTEM V2 */
