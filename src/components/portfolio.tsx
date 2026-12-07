@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
@@ -13,6 +13,7 @@ const reveal = {
   visible: { opacity: 1, y: 0, transition: { duration: .7, ease: [.22, 1, .36, 1] as const } }
 };
 
+function ProjectCollage({ images, title }: { images: string[]; title: string }) { if (!images || images.length === 0) return null; if (images.length === 1) return <img src={images[0]} alt={title} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />; if (images.length === 2) return <div className="grid h-full w-full grid-cols-2 gap-1.5 bg-black/40">{images.slice(0, 2).map((src, i) => <img key={i} src={src} alt={title} className="h-full w-full object-cover" />)}</div>; if (images.length === 3) return <div className="grid h-full w-full grid-cols-3 gap-1.5 bg-black/40"><img src={images[0]} alt={title} className="col-span-2 h-full w-full object-cover" /><div className="grid grid-rows-2 gap-1.5 h-full"><img src={images[1]} alt={title} className="h-full w-full object-cover" /><img src={images[2]} alt={title} className="h-full w-full object-cover" /></div></div>; return <div className="grid h-full w-full grid-cols-2 grid-rows-2 gap-1.5 bg-black/40">{images.slice(0, 4).map((src, i) => <div key={i} className="relative h-full w-full overflow-hidden"><img src={src} alt={title} className="h-full w-full object-cover" />{i === 3 && images.length > 4 && <div className="absolute inset-0 flex items-center justify-center bg-black/70 text-sm font-bold text-[#e3c27d]">+{images.length - 4} Foto</div>}</div>)}</div>; }
 export default function Portfolio({ projects, certificates }: { projects: Project[]; certificates: Certificate[] }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState("Semua");
@@ -28,7 +29,7 @@ export default function Portfolio({ projects, certificates }: { projects: Projec
       <div className="hero-orbit hero-orbit-two"/>
       <header className="relative z-40">
         <div className="container-wide flex h-[82px] items-center justify-between border-b border-white/20">
-          <a href="#" className="text-[19px] font-black tracking-[-.07em]">CINDE<span className="text-white/55">�</span></a>
+          <a href="#" className="text-[19px] font-black tracking-[-.07em]">CINDE<span className="text-white/55">ï¿½</span></a>
           <nav className="hidden items-center gap-9 md:flex">
             {nav.map(([label, href]) => <a key={href} href={href} className="text-[11px] font-semibold tracking-wide text-white/75 transition hover:text-white">{label}</a>)}
           </nav>
@@ -98,7 +99,7 @@ export default function Portfolio({ projects, certificates }: { projects: Projec
           <h2 className="mt-5 text-[clamp(58px,8vw,104px)] font-black leading-[.78] tracking-[-.09em]">NOT JUST<br/><span className="text-[#e50920]">A TITLE.</span></h2>
         </motion.div>
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal} className="flex flex-col justify-end">
-          <p className="max-w-3xl text-[clamp(23px,3vw,38px)] font-semibold leading-[1.2] tracking-[-.045em]">Saya Cinde Mas Kalifatuhayashad&apos;ain W.W. � seorang mahasiswa yang tertarik pada teknologi, pengembangan web, dan dunia jaringan komputer.</p>
+          <p className="max-w-3xl text-[clamp(23px,3vw,38px)] font-semibold leading-[1.2] tracking-[-.045em]">Saya Cinde Mas Kalifatuhayashad&apos;ain W.W. ï¿½ seorang mahasiswa yang tertarik pada teknologi, pengembangan web, dan dunia jaringan komputer.</p>
           <div className="mt-8 flex flex-wrap items-center gap-3 text-xs text-neutral-500"><span className="rounded-full border border-black/15 px-4 py-2">Curious by nature</span><span className="rounded-full border border-black/15 px-4 py-2">Builder mindset</span><span className="rounded-full border border-black/15 px-4 py-2">Open to collaborate</span></div>
         </motion.div>
       </div>
@@ -112,7 +113,7 @@ export default function Portfolio({ projects, certificates }: { projects: Projec
       <div className="container-wide relative">
         <div className="flex flex-wrap items-end justify-between gap-5"><div><p className="eyebrow text-[#ff5363]">02 / THE JOURNEY</p><h2 className="mt-4 text-[clamp(52px,8vw,100px)] font-black leading-[.8] tracking-[-.09em]">EDUCA<br/>TION<span className="text-[#e50920]">.</span></h2></div><p className="max-w-xs text-xs leading-6 text-white/50">Setiap tahap adalah bagian dari proses. Riwayat pendidikan ini bisa kamu sesuaikan dengan data aslimu.</p></div>
         <div className="mt-16 grid gap-0 border-t border-white/20 md:grid-cols-3">
-          {[["2025 � NOW","Perguruan Tinggi","Universitas Amikom Yogyakarta Program Studi Informatika"],["2022 � 2025","Sekolah Menengah Atas","SMK Negeri 1 Klaten Jurusan Teknik Jaringan Komputer dan Telekomunikasi"],["2019 � 2022","Sekolah Menengah Pertama","MTS Negeri 5 Klaten"]].map(([year,title,desc],i)=><div key={year} className="group border-b border-white/20 py-7 md:border-b-0 md:border-r md:px-6 md:first:pl-0"><span className="text-[10px] font-bold tracking-widest text-[#ff5363]">{year}</span><h3 className="mt-7 text-2xl font-black tracking-tight">{title}</h3><p className="mt-3 text-xs leading-6 text-white/45">{desc}</p><span className="mt-8 block text-3xl text-white/20 transition group-hover:text-[#ff5363]">?</span></div>)}
+          {[["2025 ï¿½ NOW","Perguruan Tinggi","Universitas Amikom Yogyakarta Program Studi Informatika"],["2022 ï¿½ 2025","Sekolah Menengah Atas","SMK Negeri 1 Klaten Jurusan Teknik Jaringan Komputer dan Telekomunikasi"],["2019 ï¿½ 2022","Sekolah Menengah Pertama","MTS Negeri 5 Klaten"]].map(([year,title,desc],i)=><div key={year} className="group border-b border-white/20 py-7 md:border-b-0 md:border-r md:px-6 md:first:pl-0"><span className="text-[10px] font-bold tracking-widest text-[#ff5363]">{year}</span><h3 className="mt-7 text-2xl font-black tracking-tight">{title}</h3><p className="mt-3 text-xs leading-6 text-white/45">{desc}</p><span className="mt-8 block text-3xl text-white/20 transition group-hover:text-[#ff5363]">?</span></div>)}
         </div>
         <p className="mt-4 text-[10px] text-white/35">* Informasi pendidikan masih berupa placeholder.</p>
       </div>
@@ -148,7 +149,7 @@ export default function Portfolio({ projects, certificates }: { projects: Projec
           </motion.button>)}
         </div>
       </div>
-      {activeCertificate&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-5" onClick={()=>setActiveCertificate(null)}><div className="w-full max-w-2xl rounded-3xl bg-[#f4f2ef] p-6" onClick={e=>e.stopPropagation()}><div className="flex items-center justify-between"><p className="eyebrow text-[#e50920]">CERTIFICATE DETAIL</p><button onClick={()=>setActiveCertificate(null)} aria-label="Close"><X/></button></div><h3 className="mt-5 text-2xl font-black">{activeCertificate.title}</h3><p className="mt-1 text-xs text-neutral-500">{activeCertificate.issuer} � {activeCertificate.issued_at}</p>{activeCertificate.image_url&&<img src={activeCertificate.image_url} alt={activeCertificate.title} className="mt-5 max-h-[60vh] w-full object-contain"/>}{activeCertificate.credential_url&&<a className="mt-5 inline-block text-xs font-bold text-[#e50920]" href={activeCertificate.credential_url} target="_blank" rel="noreferrer">Verify credential ?</a>}</div></div>}
+      {activeCertificate&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-5" onClick={()=>setActiveCertificate(null)}><div className="w-full max-w-2xl rounded-3xl bg-[#f4f2ef] p-6" onClick={e=>e.stopPropagation()}><div className="flex items-center justify-between"><p className="eyebrow text-[#e50920]">CERTIFICATE DETAIL</p><button onClick={()=>setActiveCertificate(null)} aria-label="Close"><X/></button></div><h3 className="mt-5 text-2xl font-black">{activeCertificate.title}</h3><p className="mt-1 text-xs text-neutral-500">{activeCertificate.issuer} ï¿½ {activeCertificate.issued_at}</p>{activeCertificate.image_url&&<img src={activeCertificate.image_url} alt={activeCertificate.title} className="mt-5 max-h-[60vh] w-full object-contain"/>}{activeCertificate.credential_url&&<a className="mt-5 inline-block text-xs font-bold text-[#e50920]" href={activeCertificate.credential_url} target="_blank" rel="noreferrer">Verify credential ?</a>}</div></div>}
     </section>
 
     <footer id="contact" className="relative overflow-hidden bg-[#e50920] py-20 text-white sm:py-28">
@@ -156,10 +157,11 @@ export default function Portfolio({ projects, certificates }: { projects: Projec
       <div className="container-wide relative z-10">
         <p className="eyebrow text-white/65">05 / YOUR TURN</p>
         <div className="mt-7 flex flex-wrap items-end justify-between gap-10"><h2 className="text-[clamp(65px,12vw,150px)] font-black leading-[.75] tracking-[-.1em]">LET&apos;S<br/>CONNECT<span className="text-black/30">.</span></h2><div className="max-w-sm"><p className="text-sm leading-7 text-white/80">Punya ide, projek, atau kesempatan kolaborasi? Saya terbuka untuk ngobrol dan belajar hal baru bersama.</p><a href="mailto:cindecekson@gmail.com" className="mt-6 inline-flex items-center gap-3 rounded-full bg-black px-6 py-4 text-xs font-bold transition hover:bg-white hover:text-black">SAY HELLO <ArrowUpRight size={16}/></a></div></div>
-        <div className="mt-20 flex flex-wrap items-center justify-between gap-5 border-t border-white/30 pt-6"><span className="text-[10px] font-black tracking-wide">CINDE MAS KALIFATUHAYASHAD&apos;AIN W.W.</span><div className="flex gap-3"><a aria-label="GitHub" href="https://github.com/Cinde12" target="_blank" rel="noreferrer" className="rounded-full border border-white/40 p-3 transition hover:bg-white hover:text-black"><Github size={16}/></a><a aria-label="Instagram" href="https://instagram.com/cndems_" target="_blank" rel="noreferrer" className="rounded-full border border-white/40 p-3 transition hover:bg-white hover:text-black"><Instagram size={16}/></a><a aria-label="LinkedIn" href="https://www.linkedin.com/in/cinde-mas-k-w-w-19a75a397" target="_blank" rel="noreferrer" className="rounded-full border border-white/40 p-3 transition hover:bg-white hover:text-black"><Linkedin size={16}/></a><a aria-label="Email" href="mailto:cindecekson@gmail.com" className="rounded-full border border-white/40 p-3 transition hover:bg-white hover:text-black"><Mail size={16}/></a></div><span className="text-[9px] uppercase tracking-widest text-white/60">� 2026 � Made to evolve</span></div>
+        <div className="mt-20 flex flex-wrap items-center justify-between gap-5 border-t border-white/30 pt-6"><span className="text-[10px] font-black tracking-wide">CINDE MAS KALIFATUHAYASHAD&apos;AIN W.W.</span><div className="flex gap-3"><a aria-label="GitHub" href="https://github.com/Cinde12" target="_blank" rel="noreferrer" className="rounded-full border border-white/40 p-3 transition hover:bg-white hover:text-black"><Github size={16}/></a><a aria-label="Instagram" href="https://instagram.com/cndems_" target="_blank" rel="noreferrer" className="rounded-full border border-white/40 p-3 transition hover:bg-white hover:text-black"><Instagram size={16}/></a><a aria-label="LinkedIn" href="https://www.linkedin.com/in/cinde-mas-k-w-w-19a75a397" target="_blank" rel="noreferrer" className="rounded-full border border-white/40 p-3 transition hover:bg-white hover:text-black"><Linkedin size={16}/></a><a aria-label="Email" href="mailto:cindecekson@gmail.com" className="rounded-full border border-white/40 p-3 transition hover:bg-white hover:text-black"><Mail size={16}/></a></div><span className="text-[9px] uppercase tracking-widest text-white/60">ï¿½ 2026 ï¿½ Made to evolve</span></div>
       </div>
     </footer>
   </main>;
 }
+
 
 
