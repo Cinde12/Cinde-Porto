@@ -686,3 +686,50 @@ a:hover {
 }
 
 /* END JAVANESE VISUAL SYSTEM V2 */
+
+/* Teks kartu projek terang agar terbaca di latar cokelat */
+#projects .project-visual > span { color: #eee5d5 !important; }
+/* ===== INTERAKTIF ===== */
+::selection { background: #c5a46d; color: #100d08; }
+
+.fx-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 110; pointer-events: none; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, #8a6a3a, #c5a46d 60%, #eadbb6); }
+
+.fx-glow, .fx-ring, .fx-dot { position: fixed; pointer-events: none; opacity: 0; transition: opacity .4s ease; }
+html[data-fx="on"] .fx-glow, html[data-fx="on"] .fx-ring, html[data-fx="on"] .fx-dot { opacity: 1; }
+
+.fx-glow { inset: 0; z-index: 30; background: radial-gradient(600px circle at var(--fx-x, 50%) var(--fx-y, 50%), rgba(197,164,109,.17), rgba(197,164,109,.05) 42%, transparent 70%); }
+
+.fx-ring, .fx-dot { left: 0; top: 0; z-index: 120; will-change: transform; }
+.fx-ring { width: 38px; height: 38px; margin: -19px 0 0 -19px; }
+.fx-ring::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(197,164,109,.75); transition: transform .25s cubic-bezier(.2,.8,.2,1), background .25s ease, border-color .25s ease; }
+html[data-hover="1"] .fx-ring::after { transform: scale(1.7); background: rgba(197,164,109,.12); border-color: #eadbb6; }
+html[data-press="1"] .fx-ring::after { transform: scale(.75); }
+.fx-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #eadbb6; }
+
+.project-card::before, .featured-mini::before, #certificates .certificate-card > div:first-child::after {
+  content: ""; position: absolute; inset: 0; z-index: 5; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s ease;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(238,214,160,.22), transparent 62%);
+}
+.project-card.is-hot::before, .featured-mini.is-hot::before, .certificate-card.is-hot > div:first-child::after { opacity: 1; }
+.featured-mini { position: relative; overflow: hidden; }
+#certificates .certificate-card > div:first-child { position: relative; }
+
+#projects .project-visual, #certificates .certificate-card > div:first-child {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .3s cubic-bezier(.2,.8,.2,1); will-change: transform;
+}
+
+.profile-photo-frame img.profile-cutout { transform: translate3d(calc(var(--hx, 0) * -18px), calc(var(--hy, 0) * -12px), 0); transition: transform .2s ease-out, scale .7s ease; }
+.profile-photo-frame::after { transform: translate3d(calc(var(--hx, 0) * 9px), calc(var(--hy, 0) * 6px), 0); transition: transform .2s ease-out; }
+
+header nav a { position: relative; }
+header nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 1px; background: #c5a46d; transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+header nav a:hover::after, header nav a.is-active::after { transform: scaleX(1); }
+header nav a.is-active { color: #eadbb6; }
+
+.fx-top { position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(197,164,109,.6) !important; background: rgba(16,13,8,.85) !important; color: #c5a46d !important; backdrop-filter: blur(8px); cursor: pointer; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .3s, transform .3s, background .2s; }
+.fx-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.fx-top:hover { background: #c5a46d !important; color: #100d08 !important; }
+
+@media (hover: none), (prefers-reduced-motion: reduce) { .fx-glow, .fx-ring, .fx-dot { display: none; } }
+@media (prefers-reduced-motion: reduce) { .fx-top, .fx-progress { transition: none; } }
