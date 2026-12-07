@@ -6,9 +6,11 @@ import { createClient } from "@/lib/supabase/client";
 type TabType = "projects" | "certificates";
 
 export default function AdminDashboard({
+  email,
   initialProjects = [],
   initialCertificates = [],
 }: {
+  email?: string;
   initialProjects?: any[];
   initialCertificates?: any[];
 }) {
@@ -539,3 +541,4 @@ export default function AdminDashboard({
     </div>
   );
 }
+
