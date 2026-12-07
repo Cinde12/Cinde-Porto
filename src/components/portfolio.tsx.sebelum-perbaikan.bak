@@ -10,7 +10,7 @@ import type { Certificate, Project } from "@/lib/data";
 
 const reveal = {
   hidden: { opacity: 0, y: 34 },
-  visible: { opacity: 1, y: 0, transition: { duration: .7, ease: [.22, 1, .36, 1] } }
+  visible: { opacity: 1, y: 0, transition: { duration: .7, ease: [.22, 1, .36, 1] as const } }
 };
 
 export default function Portfolio({ projects, certificates }: { projects: Project[]; certificates: Certificate[] }) {
@@ -38,51 +38,57 @@ export default function Portfolio({ projects, certificates }: { projects: Projec
         {menuOpen && <nav className="absolute left-0 right-0 top-[82px] z-50 flex flex-col gap-5 bg-black px-6 py-6 md:hidden">{nav.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}<a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a></nav>}
       </header>
 
-      <div className="container-wide relative z-10 grid min-h-[690px] grid-cols-1 items-center gap-5 pb-16 pt-10 lg:grid-cols-[190px_minmax(0,1fr)_190px]">
-        <motion.aside initial="hidden" animate="visible" variants={reveal} className="order-2 grid grid-cols-3 gap-3 lg:order-1 lg:block lg:space-y-8">
-          <div><p className="text-3xl font-black tracking-[-.07em] sm:text-4xl">03<span className="text-white/45">+</span></p><p className="mt-1 text-[9px] uppercase tracking-widest text-white/70">Focus Areas</p></div>
-          <div><p className="text-3xl font-black tracking-[-.07em] sm:text-4xl">{String(projects.length).padStart(2,"0")}</p><p className="mt-1 text-[9px] uppercase tracking-widest text-white/70">Projects</p></div>
-          <div><p className="text-3xl font-black tracking-[-.07em] sm:text-4xl">{String(certificates.length).padStart(2,"0")}</p><p className="mt-1 text-[9px] uppercase tracking-widest text-white/70">Certificates</p></div>
+      <div className="container-wide relative z-10 grid min-h-[690px] grid-cols-1 items-center gap-5 pb-16 pt-10 lg:grid-cols-[210px_minmax(0,1fr)_230px]">
+        <motion.aside initial="hidden" animate="visible" variants={reveal} className="order-2 lg:order-1 lg:self-start lg:pt-6">
+          <p className="max-w-[200px] text-[13px] leading-6 text-white/75">Mahasiswa yang tertarik pada teknologi, pengembangan web, dan dunia jaringan komputer.</p>
+          <div className="mt-8 border-t border-white/25 pt-5">
+            <p className="text-[clamp(72px,8vw,112px)] font-black leading-[.78] tracking-[-.09em]">{String(projects.length).padStart(2,"0")}</p>
+            <p className="mt-3 text-[10px] uppercase tracking-widest text-white/60">Projek</p>
+          </div>
+          <div className="mt-6 flex gap-7 border-t border-white/25 pt-4">
+            <div><p className="text-2xl font-black tracking-tight">{String(certificates.length).padStart(2,"0")}</p><p className="mt-1 text-[9px] uppercase tracking-widest text-white/60">Sertifikat</p></div>
+            <div><p className="text-2xl font-black tracking-tight">03</p><p className="mt-1 text-[9px] uppercase tracking-widest text-white/60">Fokus</p></div>
+          </div>
         </motion.aside>
 
-        <div className="relative order-1 flex min-h-[480px] items-center justify-center lg:order-2 lg:min-h-[610px]">
+        <div className="relative order-1 flex min-h-[480px] items-center justify-center lg:order-2 lg:min-h-[650px]">
           <div className="hero-backword absolute left-1/2 top-[47%] -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap text-[clamp(100px,20vw,270px)] font-black leading-none tracking-[-.12em] text-black/10">CMK</div>
-          <motion.div initial={{ opacity: 0, y: 35, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: .95, ease: [.22, 1, .36, 1] }} className="profile-art relative z-10 flex h-[430px] w-[min(78vw,390px)] items-end justify-center sm:h-[510px] sm:w-[390px]">
+          <motion.div initial={{ opacity: 0, y: 35, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: .95, ease: [.22, 1, .36, 1] as const }} className="profile-art relative z-10 flex h-[470px] w-[min(82vw,400px)] items-end justify-center sm:h-[580px] sm:w-[400px]">
             <div className="profile-halo absolute inset-x-1 bottom-0 top-7 rounded-[48%_48%_10%_10%] border border-white/30"/>
             <div className="profile-photo-frame absolute inset-x-0 bottom-0 top-0">
-              <img src="/profile-cutout.png" alt="Foto profil Cinde mengenakan busana tradisional Jawa" className="profile-cutout h-full w-full object-contain object-bottom drop-shadow-[0_18px_35px_rgba(0,0,0,.75)] transition duration-700 hover:scale-[1.025]"/>
+              <img src="/profile-cutout-crop.png" alt="Foto profil Cinde mengenakan busana tradisional Jawa" className="profile-cutout h-full w-full object-contain object-bottom drop-shadow-[0_18px_35px_rgba(0,0,0,.75)] transition duration-700 hover:scale-[1.025]"/>
               
-              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white">
-                <div><p className="text-[8px] font-bold uppercase tracking-[.28em] text-white/75">Personal portfolio Â· 2026</p><p className="mt-1 text-lg font-black tracking-tight">CINDE MAS</p></div>
-                <span className="mb-1 rounded-full border border-white/50 bg-black/15 px-3 py-2 text-[8px] font-bold uppercase tracking-widest backdrop-blur-md">Indonesia â†—</span>
-              </div>
+              
             </div>
             <div className="absolute -right-1 top-24 z-20 rotate-[7deg] rounded-full bg-[#f3e9dc] px-4 py-2 text-[9px] font-black uppercase tracking-widest text-[#171717] shadow-xl">Always learning â†—</div>
             <div className="absolute -left-1 top-32 z-20 -rotate-90 text-[9px] font-bold uppercase tracking-[.3em] text-white/70">Student / Developer</div>
           </motion.div>
-          <div className="absolute bottom-5 left-1/2 z-20 w-[90%] -translate-x-1/2 text-center">
-            <p className="eyebrow text-white/70">STUDENT Â· DEVELOPER Â· NETWORK ENGINEER</p>
-          </div>
+          
         </div>
 
-        <motion.aside initial="hidden" animate="visible" variants={reveal} transition={{ delay: .15 }} className="order-3 hidden space-y-3 lg:block">
-          <div className="mb-4 flex items-center justify-between"><span className="eyebrow text-white/70">Featured work</span><span className="text-[10px]">01â€”03</span></div>
-          {projects.slice(0,3).map((p,i)=><a href="#projects" key={p.id} className={`featured-mini group block rounded-[20px] p-4 transition hover:-translate-x-2 ${i===0?"bg-white text-black":"border border-white/25 bg-white/10 text-white"}`}>
-            <div className="flex items-center justify-between"><span className="text-[9px] uppercase tracking-widest opacity-60">{p.category}</span><ArrowUpRight size={14}/></div>
-            <p className="mt-5 text-[15px] font-black leading-tight">{p.title}</p>
-            <p className="mt-1 line-clamp-2 text-[10px] leading-4 opacity-60">{p.description}</p>
-          </a>)}
-          <a href="#projects" className="inline-flex items-center gap-2 pt-2 text-[10px] font-bold uppercase tracking-widest">All projects <MoveUpRight size={13}/></a>
+        <motion.aside initial="hidden" animate="visible" variants={reveal} transition={{ delay: .15 }} className="order-3 hidden lg:block lg:self-start">
+          <div className="mb-4 flex items-center justify-between"><span className="eyebrow text-white/70">Featured work</span><span className="text-[10px]">01&mdash;03</span></div>
+          {projects[0]&&<a href="#projects" className="featured-mini group relative block overflow-hidden rounded-[20px] p-5 transition hover:-translate-x-2">
+            <span className="text-[9px] uppercase tracking-widest opacity-60">{projects[0].category}</span>
+            <ArrowUpRight size={18} className="absolute right-5 top-5"/>
+            <p className="mt-12 text-[24px] font-black leading-[.95] tracking-[-.04em]">{projects[0].title}</p>
+            <p className="mt-3 line-clamp-3 text-[11px] leading-5 opacity-65">{projects[0].description}</p>
+          </a>}
+          <ul className="mt-3">{projects.slice(1,3).map(p=><li key={p.id}><a href="#projects" className="group flex items-center justify-between gap-3 border-b border-white/15 py-4 transition hover:pl-2"><span><span className="block text-[9px] uppercase tracking-widest text-white/45">{p.category}</span><span className="mt-1 block text-[14px] font-black">{p.title}</span></span><ArrowUpRight size={14} className="shrink-0 text-white/50 transition group-hover:text-white"/></a></li>)}</ul>
+          <a href="#projects" className="inline-flex items-center gap-2 pt-4 text-[10px] font-bold uppercase tracking-widest">All projects <MoveUpRight size={13}/></a>
         </motion.aside>
       </div>
 
       <div className="hero-name container-wide pointer-events-none absolute bottom-[-.08em] left-1/2 z-20 w-full -translate-x-1/2 select-none">
         <div className="flex items-end justify-between gap-4">
-          <h1 className="text-[clamp(56px,11.8vw,158px)] font-black leading-[.76] tracking-[-.095em]">CINDE<br/><span className="ml-[.42em]">KALIFATUHA.</span></h1>
-          <span className="mb-2 hidden text-right text-[9px] font-bold uppercase leading-5 tracking-[.22em] text-white/75 xl:block">Personal<br/>Portfolio<br/>Indonesia Â· 2026</span>
+          <h1 className="text-[clamp(56px,11.8vw,158px)] font-black leading-[.76] tracking-[-.095em]">CINDE<br/><span className="ml-[.42em]">KALIFATUHA.</span></h1><div className="mb-3 hidden shrink-0 text-right xl:block">
+            <p className="text-[9px] font-bold uppercase leading-5 tracking-[.22em] text-white/75">Student<br/>Developer<br/>Network Engineer</p>
+            <a href="#about" className="pointer-events-auto mt-4 inline-flex items-center gap-2 text-[9px] font-bold uppercase tracking-widest text-white/70 hover:text-white">Scroll <ArrowDown size={13}/></a>
+          </div>
+          
         </div>
       </div>
-      <a href="#about" className="absolute bottom-8 right-8 z-30 hidden items-center gap-2 text-[9px] font-bold uppercase tracking-widest text-white/80 lg:flex">Scroll to explore <ArrowDown size={14}/></a>
+      
     </section>
 
     <section id="about" className="section-pad relative">
@@ -106,7 +112,7 @@ export default function Portfolio({ projects, certificates }: { projects: Projec
       <div className="container-wide relative">
         <div className="flex flex-wrap items-end justify-between gap-5"><div><p className="eyebrow text-[#ff5363]">02 / THE JOURNEY</p><h2 className="mt-4 text-[clamp(52px,8vw,100px)] font-black leading-[.8] tracking-[-.09em]">EDUCA<br/>TION<span className="text-[#e50920]">.</span></h2></div><p className="max-w-xs text-xs leading-6 text-white/50">Setiap tahap adalah bagian dari proses. Riwayat pendidikan ini bisa kamu sesuaikan dengan data aslimu.</p></div>
         <div className="mt-16 grid gap-0 border-t border-white/20 md:grid-cols-3">
-          {[["2024 â€” NOW","Perguruan Tinggi","Nama universitas dan program studi"],["2021 â€” 2024","Sekolah Menengah Atas","Nama sekolah dan pencapaian"],["2018 â€” 2021","Sekolah Menengah Pertama","Nama sekolah"]].map(([year,title,desc],i)=><div key={year} className="group border-b border-white/20 py-7 md:border-b-0 md:border-r md:px-6 md:first:pl-0"><span className="text-[10px] font-bold tracking-widest text-[#ff5363]">{year}</span><h3 className="mt-7 text-2xl font-black tracking-tight">{title}</h3><p className="mt-3 text-xs leading-6 text-white/45">{desc}</p><span className="mt-8 block text-3xl text-white/20 transition group-hover:text-[#ff5363]">â†—</span></div>)}
+          {[["2025 â€” NOW","Perguruan Tinggi","Universitas Amikom Yogyakarta Program Studi Informatika"],["2022 â€” 2025","Sekolah Menengah Atas","SMK Negeri 1 Klaten Jurusan Teknik Jaringan Komputer dan Telekomunikasi"],["2019 â€” 2022","Sekolah Menengah Pertama","MTS Negeri 5 Klaten"]].map(([year,title,desc],i)=><div key={year} className="group border-b border-white/20 py-7 md:border-b-0 md:border-r md:px-6 md:first:pl-0"><span className="text-[10px] font-bold tracking-widest text-[#ff5363]">{year}</span><h3 className="mt-7 text-2xl font-black tracking-tight">{title}</h3><p className="mt-3 text-xs leading-6 text-white/45">{desc}</p><span className="mt-8 block text-3xl text-white/20 transition group-hover:text-[#ff5363]">â†—</span></div>)}
         </div>
         <p className="mt-4 text-[10px] text-white/35">* Informasi pendidikan masih berupa placeholder.</p>
       </div>
@@ -121,7 +127,7 @@ export default function Portfolio({ projects, certificates }: { projects: Projec
             <div className={`project-visual relative flex ${i===0?"min-h-[360px] md:min-h-[470px]":"min-h-[330px]"} items-end overflow-hidden bg-[#e50920] p-7 text-white`}>
               {p.image_url ? <img src={p.image_url} alt={p.title} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"/> : <><div className="project-lines absolute inset-0"/><div className="absolute -right-12 -top-16 h-[340px] w-[340px] rounded-full border border-white/30 transition duration-700 group-hover:scale-110"/><div className="absolute -right-2 top-0 h-[250px] w-[250px] rounded-full border border-white/25"/><span className="relative z-10 max-w-[80%] text-[clamp(50px,9vw,112px)] font-black leading-[.8] tracking-[-.09em]">{p.title}</span></>}
               <span className="absolute right-6 top-6 rounded-full border border-white/40 px-4 py-2 text-[9px] uppercase tracking-widest">{p.category}</span>
-              <span className="absolute bottom-6 right-6 flex h-12 w-12 items-center justify-center rounded-full bg-white text-black transition duration-300 group-hover:rotate-45"><ArrowUpRight size={21}/></span>
+              {(p.demo_url||p.repo_url)&&<a href={p.demo_url||p.repo_url||"#"} target="_blank" rel="noreferrer" aria-label={`Buka ${p.title}`} className="absolute bottom-6 right-6 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-white text-black transition duration-300 group-hover:rotate-45"><ArrowUpRight size={21}/></a>}
             </div>
             <div className="flex flex-wrap items-start justify-between gap-4 px-1 py-5"><div className="max-w-xl"><h3 className="text-2xl font-black tracking-tight">{p.title}</h3><p className="mt-2 text-xs leading-6 text-neutral-500">{p.description}</p><div className="mt-4 flex flex-wrap gap-2">{p.tech?.map(t=><span key={t} className="text-[9px] font-bold uppercase tracking-widest text-neutral-400">{t}</span>)}</div></div><div className="flex gap-3 text-xs font-bold">{p.demo_url&&<a href={p.demo_url} target="_blank" rel="noreferrer" className="hover:text-[#e50920]">Live demo â†—</a>}{p.repo_url&&<a href={p.repo_url} target="_blank" rel="noreferrer" className="hover:text-[#e50920]">Source â†—</a>}</div></div>
           </motion.article>)}
@@ -149,10 +155,11 @@ export default function Portfolio({ projects, certificates }: { projects: Projec
       <div className="footer-type absolute -bottom-10 -left-5 select-none text-[clamp(100px,22vw,290px)] font-black leading-none tracking-[-.12em] text-black/10">HELLO.</div>
       <div className="container-wide relative z-10">
         <p className="eyebrow text-white/65">05 / YOUR TURN</p>
-        <div className="mt-7 flex flex-wrap items-end justify-between gap-10"><h2 className="text-[clamp(65px,12vw,150px)] font-black leading-[.75] tracking-[-.1em]">LET&apos;S<br/>CONNECT<span className="text-black/30">.</span></h2><div className="max-w-sm"><p className="text-sm leading-7 text-white/80">Punya ide, projek, atau kesempatan kolaborasi? Saya terbuka untuk ngobrol dan belajar hal baru bersama.</p><a href="mailto:hello@example.com" className="mt-6 inline-flex items-center gap-3 rounded-full bg-black px-6 py-4 text-xs font-bold transition hover:bg-white hover:text-black">SAY HELLO <ArrowUpRight size={16}/></a><p className="mt-3 text-[9px] text-white/55">Ganti email contoh dengan alamat email aktif kamu.</p></div></div>
-        <div className="mt-20 flex flex-wrap items-center justify-between gap-5 border-t border-white/30 pt-6"><span className="text-[10px] font-black tracking-wide">CINDE MAS KALIFATUHAYASHAD&apos;AIN W.W.</span><div className="flex gap-3"><a aria-label="GitHub" href="https://github.com" target="_blank" rel="noreferrer" className="rounded-full border border-white/40 p-3 transition hover:bg-white hover:text-black"><Github size={16}/></a><a aria-label="Instagram" href="https://instagram.com" target="_blank" rel="noreferrer" className="rounded-full border border-white/40 p-3 transition hover:bg-white hover:text-black"><Instagram size={16}/></a><a aria-label="LinkedIn" href="https://linkedin.com" target="_blank" rel="noreferrer" className="rounded-full border border-white/40 p-3 transition hover:bg-white hover:text-black"><Linkedin size={16}/></a><a aria-label="Email" href="mailto:hello@example.com" className="rounded-full border border-white/40 p-3 transition hover:bg-white hover:text-black"><Mail size={16}/></a></div><span className="text-[9px] uppercase tracking-widest text-white/60">Â© 2026 Â· Made to evolve</span></div>
+        <div className="mt-7 flex flex-wrap items-end justify-between gap-10"><h2 className="text-[clamp(65px,12vw,150px)] font-black leading-[.75] tracking-[-.1em]">LET&apos;S<br/>CONNECT<span className="text-black/30">.</span></h2><div className="max-w-sm"><p className="text-sm leading-7 text-white/80">Punya ide, projek, atau kesempatan kolaborasi? Saya terbuka untuk ngobrol dan belajar hal baru bersama.</p><a href="mailto:cindecekson@gmail.com" className="mt-6 inline-flex items-center gap-3 rounded-full bg-black px-6 py-4 text-xs font-bold transition hover:bg-white hover:text-black">SAY HELLO <ArrowUpRight size={16}/></a></div></div>
+        <div className="mt-20 flex flex-wrap items-center justify-between gap-5 border-t border-white/30 pt-6"><span className="text-[10px] font-black tracking-wide">CINDE MAS KALIFATUHAYASHAD&apos;AIN W.W.</span><div className="flex gap-3"><a aria-label="GitHub" href="https://github.com/Cinde12" target="_blank" rel="noreferrer" className="rounded-full border border-white/40 p-3 transition hover:bg-white hover:text-black"><Github size={16}/></a><a aria-label="Instagram" href="https://instagram.com/cndems_" target="_blank" rel="noreferrer" className="rounded-full border border-white/40 p-3 transition hover:bg-white hover:text-black"><Instagram size={16}/></a><a aria-label="LinkedIn" href="https://www.linkedin.com/in/cinde-mas-k-w-w-19a75a397" target="_blank" rel="noreferrer" className="rounded-full border border-white/40 p-3 transition hover:bg-white hover:text-black"><Linkedin size={16}/></a><a aria-label="Email" href="mailto:cindecekson@gmail.com" className="rounded-full border border-white/40 p-3 transition hover:bg-white hover:text-black"><Mail size={16}/></a></div><span className="text-[9px] uppercase tracking-widest text-white/60">Â© 2026 Â· Made to evolve</span></div>
       </div>
     </footer>
   </main>;
 }
+
 
